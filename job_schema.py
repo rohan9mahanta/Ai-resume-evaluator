@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from groq import Groq
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 model = "openai/gpt-oss-120b"
 
