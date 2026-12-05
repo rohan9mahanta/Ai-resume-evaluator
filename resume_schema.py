@@ -173,8 +173,8 @@ def read_resume_file(resume_file: str | Path) -> str:
 
 
 def main() -> None:
-    # Compare every supported resume in the project's resume.py directory.
-    samples_dir = Path(__file__).parent / "resume.py"
+    # Compare every supported resume in the dedicated candidate_resumes folder.
+    samples_dir = Path(__file__).parent / "candidate_resumes"
     resume_files = sorted(
         path for path in samples_dir.rglob("*")
         if path.is_file() and path.suffix.lower() in {".pdf", ".docx"}
@@ -182,7 +182,8 @@ def main() -> None:
     if not resume_files:
         raise FileNotFoundError(
             f"No .pdf or .docx resumes found in {samples_dir}. "
-            "Add sample resumes to that folder and run this script again."
+            "Add one or more candidate resume files (.pdf or .docx) to that "
+            "folder and run this script again."
         )
 
     print(f"Found {len(resume_files)} resumes. Extracting job requirements...")
