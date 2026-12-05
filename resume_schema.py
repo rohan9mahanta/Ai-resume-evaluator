@@ -33,18 +33,18 @@ class Resume(BaseModel):
     email: str | None = None
     phone: str | None = None
     summary: str | None = None
-    skills: list[str] = []
-    experience: list[Experience] = []
-    education: list[Education] = []
-    projects: list[str] = []
-    certifications: list[str] = []
+    skills: list[str] = Field(default_factory=list)
+    experience: list[Experience] = Field(default_factory=list)
+    education: list[Education] = Field(default_factory=list)
+    projects: list[str] = Field(default_factory=list)
+    certifications: list[str] = Field(default_factory=list)
 
 
 class ResumeMatch(BaseModel):
     match_percentage: int = Field(ge=0, le=100)
     summary: str
-    matching_qualifications: list[str] = []
-    gaps: list[str] = []
+    matching_qualifications: list[str] = Field(default_factory=list)
+    gaps: list[str] = Field(default_factory=list)
 
 
 def extract_resume(resume_text: str) -> Resume:

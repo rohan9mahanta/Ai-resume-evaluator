@@ -53,11 +53,11 @@ class JobDescription(BaseModel):
     """Key job details used to compare candidates."""
 
     role: str
-    required_skills: list[str] = []
-    preferred_skills: list[str] = []
+    required_skills: list[str] = Field(default_factory=list)
+    preferred_skills: list[str] = Field(default_factory=list)
     minimum_years_experience: float | None = None
-    educations_requirements: list[str] = []
-    responsibilities: list[str] = []
+    educations_requirements: list[str] = Field(default_factory=list)
+    responsibilities: list[str] = Field(default_factory=list)
 
 
 
