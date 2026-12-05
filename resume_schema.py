@@ -7,7 +7,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 from groq import Groq
 from docx import Document
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from job_schema import JobDescription, extract_job_description, job_description
 
 
 # These classes describe the information we want to get from a resume.
@@ -38,6 +40,13 @@ class Resume(BaseModel):
     certifications: list[str] = []
 
 
+class ResumeMatch(BaseModel):
+    match_percentage: int = Field(ge=0, le=100)
+    summary: str
+    matching_qualifications: list[str] = []
+    gaps: list[str] = []
+
+
 def extract_resume(resume_text: str) -> Resume:
     """Send resume text to Groq and turn its answer into a Resume object."""
     if not resume_text.strip():
@@ -52,10 +61,12 @@ def extract_resume(resume_text: str) -> Resume:
     # Show the AI what fields the JSON answer should contain.
     schema = Resume.model_json_schema()
     instructions = f"""
-Read the resume and fill in the fields in this schema:
+Read the resume and fill in the fields in this schema. Return one valid JSON object
+that follows the schema exactly:
 {json.dumps(schema)}
 
 Only include information written in the resume. Use null when information is missing.
+Do not include Markdown fences or explanatory text outside the JSON object.
 """
 
     client = Groq(api_key=api_key)
@@ -77,6 +88,46 @@ Only include information written in the resume. Use null when information is mis
     return resume
 
 
+def compare_resume_to_job(resume: Resume, requirements: JobDescription) -> ResumeMatch:
+    """Ask Groq to score a resume against the extracted job requirements."""
+    load_dotenv()
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY was not found in the .env file.")
+
+    schema = ResumeMatch.model_json_schema()
+    instructions = f"""
+Compare the candidate resume to the job requirements and return one valid JSON object
+matching this schema:
+{json.dumps(schema)}
+
+Set match_percentage to an integer from 0 to 100. Base it on the evidence in the resume:
+required skills, relevant years of experience, education requirements, and responsibility fit.
+Give more weight to required qualifications than preferred ones. Do not award points for
+unstated qualifications. Explain the score briefly and list specific evidence and gaps.
+"""
+    response = Groq(api_key=api_key).chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=[
+            {"role": "system", "content": instructions},
+            {
+                "role": "user",
+                "content": (
+                    "Job requirements JSON:\n"
+                    + requirements.model_dump_json(indent=2)
+                    + "\nCandidate resume JSON:\n"
+                    + resume.model_dump_json(indent=2)
+                ),
+            },
+        ],
+        response_format={"type": "json_object"},
+    )
+    answer = response.choices[0].message.content
+    if not answer:
+        raise ValueError("The AI returned an empty resume comparison.")
+    return ResumeMatch.model_validate_json(answer)
+
+
 def read_resume_file(resume_file: str | Path) -> str:
     """Read text from a PDF or Word DOCX resume."""
     path = Path(resume_file)
@@ -87,24 +138,20 @@ def read_resume_file(resume_file: str | Path) -> str:
         import pymupdf
 
         document = pymupdf.open(path)
-        ocr_engine = None
         page_text = []
         for page in document:
             extracted = page.get_text("text").strip()
             if not extracted:
                 try:
-                    from rapidocr import RapidOCR
-                except ImportError as error:
+                    ocr_page = page.get_textpage_ocr(
+                        language="eng", dpi=250, full=True
+                    )
+                except RuntimeError as error:
                     raise RuntimeError(
-                        "This PDF needs OCR, but OCR dependencies are missing. "
-                        "Run `uv sync` from the project folder."
+                        "This PDF needs OCR. Install Tesseract OCR with English "
+                        "language data, then run the script again."
                     ) from error
-
-                if ocr_engine is None:
-                    ocr_engine = RapidOCR()
-                image = page.get_pixmap(dpi=250, alpha=False).tobytes("png")
-                result = ocr_engine(image)
-                extracted = "\n".join(result.txts) if result.txts else ""
+                extracted = page.get_text("text", textpage=ocr_page).strip()
             page_text.append(extracted)
         document.close()
         text = "\n".join(page_text)
@@ -126,38 +173,68 @@ def read_resume_file(resume_file: str | Path) -> str:
 
 
 def main() -> None:
-    # Resume samples are kept in the project's resume.py directory.
+    # Compare every supported resume in the project's resume.py directory.
     samples_dir = Path(__file__).parent / "resume.py"
     resume_files = sorted(
         path for path in samples_dir.rglob("*")
         if path.is_file() and path.suffix.lower() in {".pdf", ".docx"}
     ) if samples_dir.exists() else []
-
-    if resume_files:
-        print("Available resumes:")
-        for index, path in enumerate(resume_files, start=1):
-            print(f"{index}. {path.relative_to(samples_dir)}")
-        selection = input("Choose a resume by number: ").strip()
-        try:
-            resume_file = resume_files[int(selection) - 1]
-        except (ValueError, IndexError):
-            raise ValueError("Choose a valid resume number from the list.") from None
-    else:
+    if not resume_files:
         raise FileNotFoundError(
             f"No .pdf or .docx resumes found in {samples_dir}. "
             "Add sample resumes to that folder and run this script again."
         )
 
-    resume_text = read_resume_file(resume_file)
+    print(f"Found {len(resume_files)} resumes. Extracting job requirements...")
+    requirements = extract_job_description(job_description)
+    results = []
+    errors = []
 
-    # Extract the information and turn it into nicely formatted JSON.
-    resume = extract_resume(resume_text)
-    resume_json = json.dumps(resume.model_dump(), indent=2)
+    for resume_file in resume_files:
+        relative_path = str(resume_file.relative_to(samples_dir))
+        print(f"Comparing {relative_path}...")
+        try:
+            resume = extract_resume(read_resume_file(resume_file))
+            match = compare_resume_to_job(resume, requirements)
+            results.append(
+                {
+                    "file": relative_path,
+                    "candidate": resume.name or resume_file.stem,
+                    **match.model_dump(),
+                }
+            )
+        except Exception as error:
+            errors.append({"file": relative_path, "error": str(error)})
+            print(f"Could not score {relative_path}: {error}")
 
-    # Save the JSON next to this Python file.
-    output_file = Path(__file__).with_name("resume.json")
-    output_file.write_text(resume_json, encoding="utf-8")
-    print(f"Resume information saved to {output_file}")
+    results.sort(key=lambda item: item["match_percentage"], reverse=True)
+    report = {
+        "job_role": requirements.role,
+        "job_requirements": requirements.model_dump(),
+        "ranked_candidates": results,
+        "errors": errors,
+    }
+    output_file = Path(__file__).with_name("resume_comparison.json")
+    output_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    print(f"\nComparison report saved to {output_file}")
+    if results:
+        print("\nCandidate ranking:")
+        for rank, result in enumerate(results, start=1):
+            print(
+                f"{rank}. {result['candidate']} - "
+                f"{result['match_percentage']}% match"
+            )
+        print(
+            f"\nBest fit: {results[0]['candidate']} "
+            f"({results[0]['match_percentage']}%)"
+        )
+        print(
+            f"Worst fit: {results[-1]['candidate']} "
+            f"({results[-1]['match_percentage']}%)"
+        )
+    else:
+        print("No resumes could be scored; see the report errors.")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,10 @@
+import json
 import os
+
 from dotenv import load_dotenv
 from groq import Groq
 from pydantic import BaseModel
 
-load_dotenv()
-my_api_key=os.getenv("GROQ_API_KEY")
-if not my_api_key:
-    raise ValueError("GROQ_API_KEY was not found. Add GROQ_API_KEY=your_key to the .env file in this project folder.")
-
-client=Groq(api_key=my_api_key)
 model = "openai/gpt-oss-120b"
 
 job_description="""We are hiring an experienced Full-Stack Software Development Engineer to join our Tracking team in Hyderabad. This role focuses on building and scaling real-time tracking systems that serve hundreds of millions of customers worldwide. You will own complex technical problems end-to-end, drive architectural decisions, mentor junior engineers, and deliver features that directly improve how customers experience order visibility and delivery updates. This is a high-impact role where your work is visible to customers every single day.
@@ -66,39 +62,37 @@ class JobDescription(BaseModel):
 
 
 
-schema = JobDescription.model_json_schema()
-system_prompt = f"""
-You are an HR assistant. Extract only useful job requirements from the description.
-Return the result as valid JSON matching this schema:
-{schema}
+def extract_job_description(description: str = job_description) -> JobDescription:
+    """Use Groq to extract structured requirements from the job description."""
+    load_dotenv()
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError(
+            "GROQ_API_KEY was not found. Add it to the .env file in this project folder."
+        )
+
+    schema = JobDescription.model_json_schema()
+    system_prompt = f"""
+You are an HR assistant. Extract useful job requirements from the job description.
+Return one valid JSON object matching this schema:
+{json.dumps(schema)}
 """
-message_system = {
-    "role": "system",
-    "content": system_prompt,
-}
-message = {
-    "role": "user",
-    "content": job_description,
-}
+    response = Groq(api_key=api_key).chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": description},
+        ],
+        response_format={"type": "json_object"},
+    )
+    answer = response.choices[0].message.content
+    if not answer:
+        raise ValueError("The AI returned an empty job requirements response.")
+    return JobDescription.model_validate_json(answer)
 
-messages=[message_system,message]
-response = client.chat.completions.create(
-    model=model,
-    messages=messages,
-    response_format={"type": "json_object"},
-)
-ans=response.choices[0].message.content
 
-import json 
-#json.loads() converts the python string into json dictionary
-data_file=json.loads(ans)   
-jobD=JobDescription(**data_file)
-
-print(jobD.role)
-print(jobD.required_skills)
-print(jobD.preferred_skills)
-print(jobD.minimum_years_experience)
-print(jobD.educations_requirements)
-print(jobD.responsibilities)
+if __name__ == "__main__":
+    requirements = extract_job_description()
+    print(requirements.model_dump_json(indent=2))
 
 

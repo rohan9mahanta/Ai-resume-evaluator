@@ -1,0 +1,41 @@
+{
+  "name": "AARAV SHARMA",
+  "email": "aarav.sharma@example.com",
+  "phone": "+91-90000-12345",
+  "summary": "Entry-level Java Developer with a strong foundation in Data Structures, Algorithms, Object-Oriented Programming, and SQL. Builds Java applications and REST APIs through academic and personal projects. Focused on clean, maintainable code, thoughtful problem-solving, and continuous learning.",
+  "skills": [
+    "Java",
+    "SQL",
+    "JavaScript",
+    "OOP",
+    "Data Structures",
+    "Algorithms",
+    "Collections",
+    "Exception Handling",
+    "Spring Boot",
+    "Hibernate",
+    "MySQL",
+    "Git",
+    "GitHub",
+    "IntelliJ IDEA",
+    "Postman"
+  ],
+  "experience": [],
+  "education": [
+    {
+      "school": "ABC Institute of Technology",
+      "degree": "Bachelor of Technology",
+      "field_of_study": "Computer Science",
+      "graduation_year": "2026"
+    }
+  ],
+  "projects": [
+    "Student Management System: Developed a Java application to manage student records with CRUD operations using MySQL and applied OOP principles for maintainability.",
+    "Employee Management REST API: Built REST endpoints using Spring Boot for employee record management, added request validation, connected to MySQL, and tested with Postman."
+  ],
+  "certifications": [
+    "Java Programming Certification",
+    "SQL Fundamentals",
+    "Data Structures and Algorithms"
+  ]
+}
