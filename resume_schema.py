@@ -18,7 +18,7 @@ class Experience(BaseModel):
     company: str | None = None
     start_date: str | None = None
     end_date: str | None = None
-    responsibilities: list[str] = []
+    responsibilities: list[str] = Field(default_factory=list)
 
 
 class Education(BaseModel):
