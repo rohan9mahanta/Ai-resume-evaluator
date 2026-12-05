@@ -1,173 +1,138 @@
 {
-  "job_role": "Full-Stack Software Development Engineer",
+  "job_role": "Full-Stack Software Development Engineer (SDE2)",
   "job_requirements": {
-    "role": "Full-Stack Software Development Engineer",
+    "role": "Full-Stack Software Development Engineer (SDE2)",
     "required_skills": [
-      "Professional software development (3+ years)",
-      "System design and architecture (2+ years)",
-      "Full software development life cycle",
-      "Coding standards and best practices",
-      "Code reviews",
-      "Source control management",
-      "Continuous integration/continuous deployment",
-      "Automated testing",
-      "Operational excellence (monitoring, alerting, recovery)",
-      "Front-end frameworks (React, Angular)",
-      "Design, build, and operate large-scale distributed systems",
-      "Scalability and performance problem solving"
+      "3+ years professional software development experience",
+      "2+ years design or architecture experience",
+      "Proficiency in front-end frameworks such as React or Angular",
+      "Experience designing, building, operating large-scale distributed systems or web services",
+      "Knowledge of software engineering best practices (coding standards, code reviews, source control, CI/CD, testing, operational excellence)",
+      "Strong problem-solving skills with focus on scalability and performance"
     ],
     "preferred_skills": [
-      "Full SDLC experience (3+ years)",
-      "Bachelor's degree in Computer Science or equivalent",
-      "System performance optimization",
-      "Memory management",
-      "Parallel computing principles"
+      "Full software development life cycle experience including build processes and operations",
+      "Knowledge of system performance, memory management, and parallel computing principles"
     ],
     "minimum_years_experience": 3.0,
     "educations_requirements": [
       "Bachelor's degree in Computer Science or equivalent"
     ],
     "responsibilities": [
-      "Design and build scalable full\u2011stack services handling millions of requests per day",
-      "Own feature development end\u2011to\u2011end from design through deployment and monitoring",
+      "Design and build scalable full-stack services handling millions of requests per day",
+      "Own features end-to-end from design through deployment and monitoring",
       "Drive technical design discussions and author design documents",
       "Mentor junior engineers through code reviews, pairing, and knowledge sharing",
       "Collaborate with product managers and UX designers to translate requirements into solutions",
       "Improve operational excellence by building monitoring, alerting, and automated recovery mechanisms",
       "Contribute to team roadmap and technical strategy",
-      "Maintain high\u2011availability, real\u2011time order tracking and delivery progress experience"
+      "Drive architectural decisions and technical strategy at massive scale"
     ]
   },
   "ranked_candidates": [
     {
-      "file": "Google_SDE1_Sample_Resume.pdf",
+      "file": "sample1.pdf",
       "candidate": "AARAV SHARMA",
-      "match_percentage": 28,
-      "summary": "The candidate holds a relevant B.Tech in Computer Science and shows basic backend development skills, code review participation, and source\u2011control use, but lacks the required 3+ years of professional software development, system design experience, front\u2011end framework knowledge, CI/CD, automated testing, and large\u2011scale operational expertise required for the Full\u2011Stack Software Development Engineer role.",
+      "match_percentage": 32,
+      "summary": "The candidate holds a relevant CS degree and has basic backend development experience, code\u2011review practice, and algorithmic problem\u2011solving, which align with a few required skills. However, they lack the 3+ years of professional software development, 2+ years of design/architecture experience, front\u2011end framework expertise, and large\u2011scale distributed\u2011system background essential for the SDE2 role. Consequently, overall fit is limited.",
       "matching_qualifications": [
         "Bachelor's degree in Computer Science (B.Tech)",
-        "Developed backend components using Java and Spring Boot",
-        "Implemented REST APIs for data management",
-        "Participated in code reviews",
-        "Git/GitHub source control experience",
-        "System Design Basics listed in skills"
+        "Knowledge of software engineering best practices (code reviews, Git workflow)",
+        "Experience building backend components with Java and Spring Boot",
+        "Designed and implemented REST APIs",
+        "Demonstrated strong problem\u2011solving skills through algorithmic work"
       ],
       "gaps": [
-        "Professional software development experience less than required 3 years (only a 6\u2011month internship)",
-        "No demonstrated system design and architecture experience (required 2+ years)",
-        "No front\u2011end framework experience (React/Angular)",
-        "No CI/CD pipeline or continuous deployment experience",
-        "No automated testing experience",
-        "No operational excellence work (monitoring, alerting, recovery)",
-        "No experience designing/building large\u2011scale distributed systems",
-        "No mentorship or leadership experience",
-        "Limited performance optimization beyond basic query indexing"
+        "Only 6 months of internship experience, far below the 3\u2011year requirement",
+        "No 2+ years design or architecture experience",
+        "No experience with front\u2011end frameworks such as React or Angular",
+        "No experience designing, building, or operating large\u2011scale distributed systems",
+        "Limited exposure to full SDLC, CI/CD pipelines, and operational excellence practices",
+        "No mentoring or leadership experience",
+        "Responsibilities do not align with end\u2011to\u2011end feature ownership or technical strategy at massive scale"
       ]
     },
     {
-      "file": "Resume_1_Exceptional.pdf",
+      "file": "sample2.pdf",
       "candidate": "AARAV SHARMA",
-      "match_percentage": 15,
-      "summary": "The candidate is an entry\u2011level Java developer still completing a B.Tech in Computer Science with no professional software development experience. While they possess basic Java, Spring Boot, REST API, Git, and SQL knowledge, they lack the required 3+ years of experience, system design background, front\u2011end framework expertise, CI/CD, automated testing, and operational\u2011excellence experience needed for the full\u2011stack role. Consequently, the overall fit is low.",
+      "match_percentage": 12,
+      "summary": "The candidate meets the basic education requirement (B.Tech in Computer Science) and has foundational programming knowledge (Java, OOP, data structures, algorithms, REST APIs, Git). However, they lack any professional software development experience, the required years of experience, design/architecture exposure, front\u2011end framework skills, large\u2011scale distributed system experience, and most of the listed responsibilities. Consequently, the overall fit to the SDE2 role is very low.",
       "matching_qualifications": [
-        "Bachelor of Technology in Computer Science (in progress)",
-        "Java development and Spring Boot experience",
-        "REST API design and implementation",
-        "Version control using Git"
-      ],
-      "gaps": [
-        "Less than 3 years professional software development experience",
-        "No system design/architecture experience (2+ years required)",
-        "No front\u2011end framework experience (React/Angular)",
-        "No demonstrated CI/CD pipeline work",
-        "No automated testing or code\u2011review experience",
-        "No operational\u2011excellence (monitoring/alerting/recovery) experience",
-        "No experience with large\u2011scale distributed systems or scalability/performance optimization",
-        "Graduation year 2026 \u2013 degree not yet earned"
-      ]
-    },
-    {
-      "file": "Resume_2_Good.pdf",
-      "candidate": "AARAV SHARMA",
-      "match_percentage": 7,
-      "summary": "The candidate is an entry\u2011level student with no professional experience and has not yet completed the required bachelor\u2019s degree. While they possess some basic programming and source\u2011control skills, they lack the required years of experience, system\u2011design expertise, CI/CD, testing, operational excellence, and the specified front\u2011end frameworks. Consequently, the overall fit is very low.",
-      "matching_qualifications": [
-        "Git source control management",
-        "Basic full\u2011stack development experience through personal projects (Java, HTML/CSS)"
-      ],
-      "gaps": [
-        "Professional software development (3+ years)",
-        "System design and architecture (2+ years)",
-        "Full software development life cycle (formal experience)",
-        "Coding standards and best practices (demonstrated in a professional setting)",
-        "Code reviews",
-        "Continuous integration/continuous deployment",
-        "Automated testing",
-        "Operational excellence (monitoring, alerting, recovery)",
-        "Front\u2011end frameworks (React, Angular)",
-        "Design, build, and operate large\u2011scale distributed systems",
-        "Scalability and performance problem solving",
-        "Bachelor's degree not yet earned (graduation 2026)",
-        "Mentoring junior engineers",
-        "End\u2011to\u2011end feature ownership",
-        "Technical design discussions and documentation",
-        "Collaboration with product/UX teams",
-        "Roadmap and technical strategy contributions",
-        "High\u2011availability, real\u2011time order tracking experience"
-      ]
-    },
-    {
-      "file": "Resume_3_Bad.docx",
-      "candidate": "AARAV",
-      "match_percentage": 5,
-      "summary": "The candidate is a fresher still completing a B.Tech degree with no professional software development experience. The resume does not demonstrate the required 3+ years of development, system design, full SDLC, CI/CD, testing, operational excellence, or front\u2011end framework expertise, nor does it show experience with large\u2011scale distributed systems or scalability. Consequently, the fit for the role is minimal.",
-      "matching_qualifications": [
-        "Basic programming knowledge (Java)"
+        "Bachelor's degree in Computer Science (B.Tech)",
+        "Proficiency with Java and object\u2011oriented programming",
+        "Experience with REST API development using Spring Boot",
+        "Knowledge of SQL and relational databases",
+        "Use of Git for source control"
       ],
       "gaps": [
         "No professional software development experience (required 3+ years)",
-        "No system design or architecture experience (required 2+ years)",
-        "No demonstrated full SDLC involvement",
-        "No experience with coding standards, code reviews, or source control",
-        "No CI/CD or automated testing experience",
-        "No operational excellence (monitoring, alerting, recovery) experience",
-        "No front\u2011end framework experience (React/Angular)",
-        "No experience designing or operating large\u2011scale distributed systems",
-        "No proven scalability/performance problem\u2011solving",
-        "Bachelor's degree not yet completed (required)",
+        "No design or architecture experience (required 2+ years)",
+        "No experience with front\u2011end frameworks such as React or Angular",
+        "No experience designing, building, or operating large\u2011scale distributed systems",
+        "No demonstrated use of CI/CD pipelines, automated testing, or operational excellence practices",
+        "No proven scalability or performance optimization work",
         "No mentorship or leadership experience",
-        "No evidence of collaboration with product/UX teams"
+        "No collaboration with product managers or UX designers",
+        "Graduation year 2026 suggests the candidate is still a student, not yet in the workforce"
       ]
     },
     {
-      "file": "Resume_4_Worst.docx",
-      "candidate": "Aarav",
+      "file": "sample3.pdf",
+      "candidate": "AARAV SHARMA",
+      "match_percentage": 10,
+      "summary": "The candidate meets the basic education requirement (B.Tech in Computer Science) but lacks all required professional experience, design/architecture exposure, front\u2011end framework proficiency, large\u2011scale system experience, and demonstrated software\u2011engineering best practices. Consequently, the fit for the SDE2 role is minimal.",
+      "matching_qualifications": [
+        "Bachelor's degree in Computer Science (B.Tech)"
+      ],
+      "gaps": [
+        "No professional software development experience (requires 3+ years)",
+        "No design or architecture experience (requires 2+ years)",
+        "No proficiency in React or Angular",
+        "No experience with large\u2011scale distributed systems or web services",
+        "No demonstrated knowledge of coding standards, code reviews, CI/CD, testing, or operational excellence",
+        "Insufficient problem\u2011solving evidence focused on scalability and performance",
+        "No full software development lifecycle experience",
+        "No knowledge of system performance, memory management, or parallel computing",
+        "No prior responsibilities such as designing scalable services, owning features end\u2011to\u2011end, mentoring, or driving technical strategy"
+      ]
+    },
+    {
+      "file": "sample4.docx",
+      "candidate": "AARAV",
       "match_percentage": 5,
-      "summary": "The candidate does not demonstrate any of the required software development experience, system design background, full SDLC exposure, specific front\u2011end framework knowledge, or operational excellence skills. No professional experience years or relevant education are listed, and the resume lacks any of the listed responsibilities. Consequently, the fit is minimal.",
+      "summary": "The candidate is a current student with a pending B.Tech degree and no professional software development experience. They lack the required years of experience, design/architecture background, front\u2011end framework proficiency, large\u2011scale system experience, and demonstrated software\u2011engineering best practices. Only minimal alignment is the relevant degree and basic Java knowledge.",
+      "matching_qualifications": [
+        "Bachelor's degree (B.Tech) in a technical field",
+        "Basic Java programming experience"
+      ],
+      "gaps": [
+        "No professional software development experience (required 3+ years)",
+        "No design or architecture experience (required 2+ years)",
+        "No experience with React, Angular, or other front\u2011end frameworks",
+        "No experience building or operating large\u2011scale distributed systems or web services",
+        "No demonstrated knowledge of coding standards, code reviews, source control, CI/CD, testing, or operational excellence",
+        "No documented problem\u2011solving projects focused on scalability or performance",
+        "No full software development life\u2011cycle experience",
+        "No knowledge of system performance, memory management, or parallel computing principles",
+        "Education not yet completed (graduation expected 2026)",
+        "No evidence of mentorship, technical design discussions, or roadmap contributions"
+      ]
+    },
+    {
+      "file": "sample5.docx",
+      "candidate": "Aarav",
+      "match_percentage": 0,
+      "summary": "The candidate provides no concrete evidence of the required software development experience, architecture/design work, front\u2011end framework proficiency, distributed systems experience, engineering best practices, or problem\u2011solving focus, and lacks a documented bachelor's degree in CS. Consequently, the resume does not meet the job requirements.",
       "matching_qualifications": [],
       "gaps": [
-        "Professional software development (3+ years)",
-        "System design and architecture (2+ years)",
-        "Full software development life cycle",
-        "Coding standards and best practices",
-        "Code reviews",
-        "Source control management",
-        "Continuous integration/continuous deployment",
-        "Automated testing",
-        "Operational excellence (monitoring, alerting, recovery)",
-        "Front\u2011end frameworks (React, Angular)",
-        "Design, build, and operate large\u2011scale distributed systems",
-        "Scalability and performance problem solving",
-        "Minimum 3 years experience",
-        "Bachelor's degree in Computer Science or equivalent",
-        "Design and build scalable full\u2011stack services handling millions of requests per day",
-        "Own feature development end\u2011to\u2011end",
-        "Drive technical design discussions and author design documents",
-        "Mentor junior engineers",
-        "Collaborate with product managers and UX designers",
-        "Improve operational excellence with monitoring/alerting",
-        "Contribute to team roadmap and technical strategy",
-        "Maintain high\u2011availability, real\u2011time order tracking"
+        "No professional software development experience (3+ years)",
+        "No design or architecture experience (2+ years)",
+        "No proficiency in React, Angular, or similar front\u2011end frameworks",
+        "No experience with large\u2011scale distributed systems or web services",
+        "No demonstrated knowledge of software engineering best practices (coding standards, code reviews, CI/CD, testing, operational excellence)",
+        "No evidence of strong problem\u2011solving skills for scalability and performance",
+        "Missing bachelor's degree in Computer Science or equivalent",
+        "No experience owning features end\u2011to\u2011end, driving design discussions, mentoring junior engineers, or collaborating with product/UX teams"
       ]
     }
   ],

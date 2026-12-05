@@ -173,8 +173,8 @@ def read_resume_file(resume_file: str | Path) -> str:
 
 
 def main() -> None:
-    # Compare every supported resume in the dedicated candidate_resumes folder.
-    samples_dir = Path(__file__).parent / "candidate_resumes"
+    # Compare every supported resume in the populated candidate resume folder.
+    samples_dir = Path(__file__).parent / "candidate.py" / "candidate_resumes.py"
     resume_files = sorted(
         path for path in samples_dir.rglob("*")
         if path.is_file() and path.suffix.lower() in {".pdf", ".docx"}
